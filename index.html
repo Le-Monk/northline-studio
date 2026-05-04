@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northline Studio | Unified Whiteboard</title>
+    <meta
+      name="description"
+      content="A unified infinite-canvas whiteboard for Northline Studio to capture emails, sketches, documents, and project tasks in one spatial workspace."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="capture-panel" aria-label="Quick capture sidebar">
+        <a class="brand" href="#" aria-label="Northline Studio home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>Northline Studio</span>
+        </a>
+
+        <section class="capture-box" aria-labelledby="capture-title">
+          <div>
+            <p class="eyebrow">Quick Capture</p>
+            <h1 id="capture-title">Drop every source into one board.</h1>
+          </div>
+          <form id="capture-form">
+            <label for="capture-type">Input type</label>
+            <select id="capture-type" name="capture-type">
+              <option value="email">Email</option>
+              <option value="sketch">Sketch</option>
+              <option value="document">Document</option>
+              <option value="note">Note</option>
+            </select>
+
+            <label for="capture-title-input">Title</label>
+            <input
+              id="capture-title-input"
+              name="capture-title-input"
+              type="text"
+              placeholder="Client moodboard, revised brief..."
+              autocomplete="off"
+            />
+
+            <label for="capture-detail">Context</label>
+            <textarea
+              id="capture-detail"
+              name="capture-detail"
+              rows="4"
+              placeholder="Paste an email, describe a sketch, or summarize a document."
+            ></textarea>
+
+            <button type="submit">Add to Board</button>
+          </form>
+          <div class="drop-zone" id="drop-zone">
+            <input id="file-input" type="file" multiple />
+            <label for="file-input">
+              <span aria-hidden="true">+</span>
+              Upload files instantly
+            </label>
+          </div>
+        </section>
+
+        <section class="asset-stack" aria-label="Recently captured assets">
+          <div class="panel-heading">
+            <p class="eyebrow">Captured</p>
+            <strong id="asset-count">6 assets</strong>
+          </div>
+          <div id="capture-list" class="capture-list"></div>
+        </section>
+      </aside>
+
+      <main class="workspace" aria-label="Infinite canvas workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Unified Canvas</p>
+            <h2>Fragmented ideas become mapped project motion.</h2>
+          </div>
+          <div class="toolbar" aria-label="Canvas controls">
+            <button id="zoom-out" type="button" aria-label="Zoom out">-</button>
+            <span id="zoom-readout">100%</span>
+            <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button id="reset-view" type="button">Reset View</button>
+          </div>
+        </header>
+
+        <section class="canvas-frame" aria-label="Pan and zoom whiteboard">
+          <div class="board-grid" aria-hidden="true"></div>
+          <div class="canvas-world" id="canvas-world">
+            <svg class="connector-layer" viewBox="0 0 1800 1200" aria-hidden="true">
+              <path d="M318 260 C455 150 642 160 745 285" />
+              <path d="M565 560 C704 454 853 432 1018 520" />
+              <path d="M930 274 C1040 312 1122 410 1175 536" />
+              <path d="M348 764 C534 818 738 794 898 698" />
+            </svg>
+
+            <article class="board-card email-card draggable" data-id="client-thread" style="left: 180px; top: 160px">
+              <span class="type-chip">Email</span>
+              <h3>Client thread: retail launch</h3>
+              <p>Scope notes, stakeholder concerns, and launch timing now live beside the visual work.</p>
+            </article>
+
+            <article class="board-card sketch-card draggable" data-id="window-sketch" style="left: 710px; top: 158px">
+              <span class="type-chip">Sketch</span>
+              <div class="sketch-asset" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <h3>Storefront rhythm study</h3>
+            </article>
+
+            <article class="board-card document-card draggable" data-id="brief-doc" style="left: 1040px; top: 430px">
+              <span class="type-chip">Document</span>
+              <h3>Creative brief v4</h3>
+              <ul>
+                <li>Material palette locked</li>
+                <li>Three layout risks flagged</li>
+                <li>Install date aligned</li>
+              </ul>
+            </article>
+
+            <article class="board-card note-card draggable" data-id="material-note" style="left: 420px; top: 520px">
+              <span class="type-chip">Note</span>
+              <h3>Material story</h3>
+              <p>Warm metal, quiet texture, sharper wayfinding, fewer disconnected references.</p>
+            </article>
+
+            <article class="board-card image-card draggable" data-id="mood-palette" style="left: 840px; top: 650px">
+              <span class="type-chip">Palette</span>
+              <div class="palette-row" aria-label="Color swatches">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <h3>Northline visual system</h3>
+            </article>
+
+            <article class="cluster-label draggable" style="left: 168px; top: 704px">
+              Project context
+            </article>
+
+            <section class="task-layer" aria-label="Drag and drop task layer">
+              <div class="task-rail">
+                <div class="task-heading">
+                  <p class="eyebrow">Task Overlay</p>
+                  <strong>Milestones linked to assets</strong>
+                </div>
+                <article class="task-card draggable" style="left: 0; top: 72px" data-linked="client-thread">
+                  <span>01</span>
+                  <h3>Confirm launch constraints</h3>
+                  <p>Linked: client thread</p>
+                </article>
+                <article class="task-card draggable" style="left: 0; top: 208px" data-linked="brief-doc">
+                  <span>02</span>
+                  <h3>Approve creative brief</h3>
+                  <p>Linked: brief doc</p>
+                </article>
+                <article class="task-card draggable" style="left: 0; top: 344px" data-linked="mood-palette">
+                  <span>03</span>
+                  <h3>Prepare production handoff</h3>
+                  <p>Linked: palette + sketches</p>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
